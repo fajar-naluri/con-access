@@ -1,0 +1,1971 @@
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Naluri Care Access Control Grooming</title>
+    <style>
+      :root {
+        --ink: #172124;
+        --muted: #5c6b70;
+        --line: #d9e2e4;
+        --paper: #fbfcfb;
+        --panel: #ffffff;
+        --teal: #007a78;
+        --green: #2f855a;
+        --blue: #2f5f98;
+        --gold: #a16207;
+        --rose: #b42335;
+        --violet: #6b46c1;
+        --cyan-soft: #e8f6f4;
+        --green-soft: #edf7ef;
+        --blue-soft: #ebf2fb;
+        --gold-soft: #fff4d8;
+        --rose-soft: #fff1f2;
+        --violet-soft: #f3efff;
+        --shadow: 0 16px 38px rgba(23, 33, 36, 0.08);
+        --radius: 8px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family:
+          Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+          sans-serif;
+        line-height: 1.5;
+      }
+
+      button,
+      input,
+      textarea {
+        font: inherit;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      .shell {
+        display: grid;
+        grid-template-columns: 280px minmax(0, 1fr);
+        min-height: 100vh;
+      }
+
+      .sidebar {
+        position: sticky;
+        top: 0;
+        align-self: start;
+        height: 100vh;
+        padding: 24px 18px;
+        border-right: 1px solid var(--line);
+        background: #f7faf9;
+        overflow: auto;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 24px;
+      }
+
+      .brand-mark {
+        width: 38px;
+        height: 38px;
+        border-radius: 8px;
+        display: grid;
+        place-items: center;
+        background: var(--teal);
+        color: #fff;
+        font-weight: 800;
+      }
+
+      .brand-title {
+        font-size: 14px;
+        font-weight: 800;
+        letter-spacing: 0;
+      }
+
+      .brand-subtitle {
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .toc {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .toc a {
+        text-decoration: none;
+        border-radius: 8px;
+        padding: 9px 10px;
+        color: #37474c;
+        font-size: 14px;
+      }
+
+      .toc a:hover {
+        background: #e9f4f2;
+        color: var(--teal);
+      }
+
+      .sidebar-actions {
+        margin-top: 24px;
+        display: grid;
+        gap: 8px;
+      }
+
+      .icon-button {
+        width: 100%;
+        border: 1px solid var(--line);
+        background: var(--panel);
+        color: var(--ink);
+        border-radius: 8px;
+        padding: 9px 10px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        cursor: pointer;
+      }
+
+      .icon-button:hover {
+        border-color: var(--teal);
+        color: var(--teal);
+      }
+
+      .icon {
+        width: 16px;
+        height: 16px;
+        flex: 0 0 16px;
+      }
+
+      main {
+        min-width: 0;
+      }
+
+      .hero {
+        padding: 52px min(6vw, 72px) 36px;
+        background:
+          linear-gradient(rgba(251, 252, 251, 0.78), rgba(251, 252, 251, 0.92)),
+          url("data:image/svg+xml,%3Csvg width='1200' height='520' viewBox='0 0 1200 520' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='1200' height='520' fill='%23edf7ef'/%3E%3Cg fill='none' stroke='%23007a78' stroke-opacity='.18' stroke-width='2'%3E%3Cpath d='M78 76h280v96H78zM486 48h318v132H486zM892 92h220v92H892zM170 272h246v112H170zM540 258h226v118H540zM860 286h264v116H860z'/%3E%3Cpath d='M358 124h128M804 114h88M416 326h124M766 317h94'/%3E%3C/g%3E%3Cg fill='%23007a78' fill-opacity='.16'%3E%3Ccircle cx='78' cy='124' r='12'/%3E%3Ccircle cx='486' cy='114' r='12'/%3E%3Ccircle cx='892' cy='138' r='12'/%3E%3Ccircle cx='170' cy='326' r='12'/%3E%3Ccircle cx='540' cy='317' r='12'/%3E%3Ccircle cx='860' cy='344' r='12'/%3E%3C/g%3E%3C/svg%3E");
+        background-size: cover;
+        background-position: center;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .eyebrow {
+        color: var(--teal);
+        font-size: 13px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+
+      h1 {
+        margin: 10px 0 16px;
+        max-width: 980px;
+        font-size: clamp(36px, 5vw, 64px);
+        line-height: 1.02;
+        letter-spacing: 0;
+      }
+
+      .hero-copy {
+        max-width: 920px;
+        color: #2e3c40;
+        font-size: 19px;
+      }
+
+      .hero-strip {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 26px;
+      }
+
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 7px 10px;
+        border-radius: 999px;
+        background: #fff;
+        border: 1px solid var(--line);
+        color: #34474b;
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--teal);
+      }
+
+      section {
+        padding: 42px min(6vw, 72px);
+        border-bottom: 1px solid var(--line);
+      }
+
+      section:nth-child(odd) {
+        background: #fff;
+      }
+
+      .section-head {
+        display: grid;
+        grid-template-columns: minmax(0, 0.82fr) minmax(260px, 0.5fr);
+        gap: 28px;
+        align-items: end;
+        margin-bottom: 26px;
+      }
+
+      h2 {
+        margin: 0;
+        font-size: clamp(26px, 3vw, 38px);
+        line-height: 1.1;
+        letter-spacing: 0;
+      }
+
+      .section-summary {
+        margin: 0;
+        color: var(--muted);
+      }
+
+      .grid {
+        display: grid;
+        gap: 16px;
+      }
+
+      .grid.two {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .grid.three {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .grid.four {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      .card {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 18px;
+        box-shadow: 0 6px 18px rgba(23, 33, 36, 0.04);
+      }
+
+      .card h3 {
+        margin: 0 0 8px;
+        font-size: 18px;
+        letter-spacing: 0;
+      }
+
+      .card p,
+      .card ul {
+        margin-top: 0;
+        color: #48595e;
+      }
+
+      .card ul {
+        padding-left: 20px;
+        margin-bottom: 0;
+      }
+
+      .callout {
+        border-left: 5px solid var(--teal);
+        background: var(--cyan-soft);
+        padding: 18px 20px;
+        border-radius: 8px;
+        color: #24383b;
+      }
+
+      .callout strong {
+        color: #0a5453;
+      }
+
+      .legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .legend span {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+      }
+
+      .swatch {
+        width: 12px;
+        height: 12px;
+        border-radius: 3px;
+        display: inline-block;
+      }
+
+      .teal {
+        background: var(--cyan-soft);
+        border-color: #b5e2dc;
+      }
+
+      .green {
+        background: var(--green-soft);
+        border-color: #b8dfc2;
+      }
+
+      .blue {
+        background: var(--blue-soft);
+        border-color: #bad1ee;
+      }
+
+      .gold {
+        background: var(--gold-soft);
+        border-color: #f3d28a;
+      }
+
+      .rose {
+        background: var(--rose-soft);
+        border-color: #f4b8c0;
+      }
+
+      .violet {
+        background: var(--violet-soft);
+        border-color: #d7c8ff;
+      }
+
+      .diagram {
+        background: #ffffff;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 18px;
+        overflow-x: auto;
+        box-shadow: var(--shadow);
+      }
+
+      .flow {
+        min-width: 920px;
+        display: grid;
+        gap: 14px;
+      }
+
+      .flow-row {
+        display: grid;
+        grid-template-columns: 170px 56px 190px 56px 190px 56px 190px;
+        align-items: center;
+      }
+
+      .node {
+        min-height: 76px;
+        display: grid;
+        align-content: center;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 12px;
+        background: #fff;
+      }
+
+      .node strong {
+        font-size: 15px;
+      }
+
+      .node span {
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .arrow {
+        text-align: center;
+        color: #637276;
+        font-weight: 800;
+      }
+
+      .lane {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 12px;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        font-weight: 800;
+      }
+
+      .system-map {
+        background: #ffffff;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        overflow-x: auto;
+        padding: 16px;
+      }
+
+      .system-map svg {
+        display: block;
+        width: 100%;
+        min-width: 1120px;
+        height: auto;
+      }
+
+      .system-map text {
+        font-family:
+          Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+          sans-serif;
+      }
+
+      .map-title {
+        fill: #24383b;
+        font-size: 13px;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+
+      .map-box {
+        fill: #ffffff;
+        stroke: var(--line);
+        stroke-width: 1.4;
+      }
+
+      .map-box.teal {
+        fill: var(--cyan-soft);
+        stroke: #b5e2dc;
+      }
+
+      .map-box.green {
+        fill: var(--green-soft);
+        stroke: #b8dfc2;
+      }
+
+      .map-box.blue {
+        fill: var(--blue-soft);
+        stroke: #bad1ee;
+      }
+
+      .map-box.gold {
+        fill: var(--gold-soft);
+        stroke: #f3d28a;
+      }
+
+      .map-box.rose {
+        fill: var(--rose-soft);
+        stroke: #f4b8c0;
+      }
+
+      .map-box.violet {
+        fill: var(--violet-soft);
+        stroke: #d7c8ff;
+      }
+
+      .map-node-title {
+        fill: var(--ink);
+        font-size: 14px;
+        font-weight: 800;
+      }
+
+      .map-node-subtitle {
+        fill: #516267;
+        font-size: 12px;
+      }
+
+      .map-line {
+        fill: none;
+        stroke: #65777b;
+        stroke-width: 2;
+        marker-end: url(#map-arrow);
+      }
+
+      .map-line.proposed {
+        stroke: var(--violet);
+        stroke-dasharray: 8 6;
+      }
+
+      .map-line.data {
+        stroke: #7b8790;
+        stroke-dasharray: 2 6;
+      }
+
+      .map-line.entitlement {
+        stroke: var(--green);
+      }
+
+      .map-line.heimdall {
+        stroke: var(--gold);
+      }
+
+      .map-label {
+        fill: #33474c;
+        font-size: 11px;
+        font-weight: 800;
+      }
+
+      .map-label-bg {
+        fill: #ffffff;
+        stroke: #edf2f3;
+        stroke-width: 1;
+      }
+
+      .relationship-note {
+        margin-top: 14px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      .sequence-wrap {
+        display: grid;
+        gap: 18px;
+      }
+
+      .sequence-card {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 18px;
+        overflow-x: auto;
+      }
+
+      .sequence-card h3 {
+        margin: 0 0 6px;
+        font-size: 18px;
+      }
+
+      .sequence-card > p {
+        margin: 0 0 16px;
+        color: var(--muted);
+      }
+
+      .sequence {
+        min-width: 980px;
+        display: grid;
+        gap: 12px;
+      }
+
+      .sequence-participants,
+      .sequence-steps {
+        display: grid;
+        grid-template-columns: repeat(var(--cols), minmax(150px, 1fr));
+        gap: 12px;
+      }
+
+      .participant {
+        min-height: 56px;
+        display: grid;
+        align-content: center;
+        padding: 10px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: #f7faf9;
+        text-align: center;
+      }
+
+      .participant strong {
+        font-size: 14px;
+      }
+
+      .participant span {
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .sequence-steps {
+        position: relative;
+        padding-top: 8px;
+      }
+
+      .sequence-steps::before {
+        content: "";
+        display: none;
+      }
+
+      .seq-message {
+        position: relative;
+        z-index: 1;
+        grid-column: var(--start) / span var(--span);
+        display: grid;
+        grid-template-columns: 28px minmax(0, 1fr);
+        gap: 10px;
+        align-items: start;
+        padding: 11px 12px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: #fff;
+      }
+
+      .seq-message::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        right: 12px;
+        width: 32px;
+        height: 1px;
+        background: currentColor;
+        opacity: 0.25;
+      }
+
+      .seq-message.return::after {
+        right: auto;
+        left: 12px;
+      }
+
+      .seq-number {
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        color: #fff;
+        background: var(--teal);
+        font-size: 12px;
+        font-weight: 800;
+      }
+
+      .seq-message strong {
+        display: block;
+        margin-bottom: 2px;
+        font-size: 14px;
+      }
+
+      .seq-message p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .seq-message .path {
+        display: inline-flex;
+        margin-top: 6px;
+        color: #1d4f50;
+        font-size: 12px;
+        font-weight: 800;
+      }
+
+      .matrix {
+        width: 100%;
+        border-collapse: collapse;
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+      }
+
+      .matrix th,
+      .matrix td {
+        padding: 14px 16px;
+        text-align: left;
+        vertical-align: top;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .matrix th {
+        background: #f1f6f5;
+        color: #26393d;
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+
+      .matrix tr:last-child td {
+        border-bottom: 0;
+      }
+
+      code,
+      pre {
+        font-family:
+          "SFMono-Regular", Consolas, "Liberation Mono", Menlo, ui-monospace, monospace;
+      }
+
+      code {
+        background: #eef4f3;
+        padding: 2px 5px;
+        border-radius: 5px;
+        color: #183a3c;
+        font-size: 0.92em;
+      }
+
+      pre {
+        margin: 0;
+        white-space: pre-wrap;
+        background: #11252a;
+        color: #e8f7f4;
+        border-radius: 8px;
+        padding: 16px;
+        overflow: auto;
+        font-size: 13px;
+      }
+
+      .timeline {
+        display: grid;
+        gap: 12px;
+      }
+
+      .step {
+        display: grid;
+        grid-template-columns: 36px minmax(0, 1fr);
+        gap: 12px;
+        align-items: start;
+      }
+
+      .step-number {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: var(--teal);
+        color: white;
+        font-weight: 800;
+        font-size: 13px;
+      }
+
+      .step-body {
+        padding-bottom: 14px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .step:last-child .step-body {
+        border-bottom: 0;
+      }
+
+      .step-body h3 {
+        margin: 0 0 4px;
+        font-size: 16px;
+      }
+
+      .step-body p {
+        margin: 0;
+        color: var(--muted);
+      }
+
+      .status-list {
+        display: grid;
+        gap: 10px;
+      }
+
+      .status-item {
+        display: grid;
+        grid-template-columns: 120px minmax(0, 1fr);
+        gap: 12px;
+        align-items: start;
+        padding: 13px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: #fff;
+      }
+
+      .badge {
+        display: inline-flex;
+        width: fit-content;
+        align-items: center;
+        justify-content: center;
+        border-radius: 999px;
+        padding: 5px 9px;
+        font-size: 12px;
+        font-weight: 800;
+      }
+
+      .badge.done {
+        color: #1f6a44;
+        background: #e2f4e8;
+      }
+
+      .badge.pending {
+        color: #8a4b00;
+        background: #fff0cc;
+      }
+
+      .badge.warning {
+        color: #9d1c2c;
+        background: #ffe5e9;
+      }
+
+      .comparison {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+
+      .footer {
+        padding: 28px min(6vw, 72px);
+        background: #172124;
+        color: #dfe9ea;
+      }
+
+      .footer p {
+        margin: 0;
+        color: #b9c8cb;
+      }
+
+      @media (max-width: 980px) {
+        .shell {
+          display: block;
+        }
+
+        .sidebar {
+          position: static;
+          height: auto;
+          border-right: 0;
+          border-bottom: 1px solid var(--line);
+        }
+
+        .toc {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .sidebar-actions {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .section-head,
+        .grid.two,
+        .grid.three,
+        .grid.four,
+        .comparison {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 620px) {
+        .toc,
+        .sidebar-actions {
+          grid-template-columns: 1fr;
+        }
+
+        .hero,
+        section,
+        .footer {
+          padding-left: 20px;
+          padding-right: 20px;
+        }
+
+        .status-item {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media print {
+        body {
+          background: white;
+        }
+
+        .shell {
+          display: block;
+        }
+
+        .sidebar {
+          display: none;
+        }
+
+        section,
+        .hero {
+          page-break-inside: avoid;
+        }
+
+        .diagram,
+        .system-map,
+        .matrix {
+          box-shadow: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar" aria-label="Page navigation">
+        <div class="brand">
+          <div class="brand-mark">NC</div>
+          <div>
+            <div class="brand-title">Access Control Grooming</div>
+            <div class="brand-subtitle">Naluri Care platform findings</div>
+          </div>
+        </div>
+
+        <nav class="toc">
+          <a href="#summary">Summary</a>
+          <a href="#relationships">System Map</a>
+          <a href="#current">Current Systems</a>
+          <a href="#heimdall">Heimdall</a>
+          <a href="#admin-acl">Admin ACL</a>
+          <a href="#entitlement">Entitlement</a>
+          <a href="#code-changes">Code Changes</a>
+          <a href="#proposed">Proposed Wiring</a>
+          <a href="#sequences">Detailed Sequences</a>
+          <a href="#experiment">Food For Thought</a>
+          <a href="#questions">Open Questions</a>
+        </nav>
+
+        <div class="sidebar-actions">
+          <button class="icon-button" type="button" onclick="window.print()">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M7 8V4h10v4M7 17H5a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-2M7 14h10v6H7z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Print / PDF
+          </button>
+          <button class="icon-button" type="button" onclick="document.querySelector('#summary').scrollIntoView()">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 19V5M5 12l7-7 7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Back to top
+          </button>
+        </div>
+      </aside>
+
+      <main>
+        <header class="hero" id="summary">
+          <div class="eyebrow">Grooming Session Notes</div>
+          <h1>Naluri Care Access Control Findings</h1>
+          <p class="hero-copy">
+            We currently have more than one access system. The grooming goal is to settle on system
+            what we will use for consultation.
+          </p>
+        </header>
+
+        <section>
+          <div class="section-head">
+            <div>
+              <div class="eyebrow">Two Major Access Type</div>
+              <h2>Entitlement is for member product access; ACL is for internal operating access.</h2>
+            </div>
+          </div>
+
+          <div class="comparison">
+            <article class="card green">
+              <h3>Entitlement feature access</h3>
+              <p>
+                Used to decide which product features a member can access in client apps such as
+                Fury.
+              </p>
+              <pre>Examples:
+chat.enabled
+chat.dietitian
+journal.food
+lesson.enabled
+assessment.pha</pre>
+            </article>
+
+            <article class="card blue">
+              <h3>Admin ACL / permission policy</h3>
+              <p>
+                Used to decide which internal staff or care-provider actions are allowed in admin
+                tools and Care backends.
+              </p>
+              <pre>Examples:
+acl.user.read
+member.read
+coupon.edit
+naluri.care-platform.health.food-journal.update</pre>
+            </article>
+          </div>
+        </section>
+
+        <section id="relationships">
+          <div class="section-head">
+            <div>
+              <div class="eyebrow">System relationship map</div>
+              <h2>Everything is connected, but not everything has the same job.</h2>
+            </div>
+            <p class="section-summary">
+              This is the big-picture map to keep the discussion grounded: Lazarus has no single
+              backend gate today, Admin ACL is the proposed internal permission source, Heimdall is
+              still the impersonation policy owner, and Entitlement is the member feature-access
+              lane.
+            </p>
+          </div>
+
+          <div class="legend" style="margin-bottom: 14px">
+            <span><span class="swatch" style="background: #65777b"></span> Solid: current runtime path</span>
+            <span><span class="swatch" style="background: var(--violet)"></span> Dashed: proposed Care ACL wiring</span>
+            <span><span class="swatch" style="background: #7b8790"></span> Dotted: source-of-truth lookup</span>
+          </div>
+
+          <div class="system-map" aria-label="Naluri access control relationship map">
+            <svg viewBox="0 0 1220 710" role="img" aria-labelledby="relationship-map-title relationship-map-desc">
+              <title id="relationship-map-title">Naluri access control relationship map</title>
+              <desc id="relationship-map-desc">
+                Relationship map showing Lazarus, Pathfinder, admin-api ACL, Heimdall,
+                Hypertune, entitlement-service, custom-auth, Fury, and service-owner backends.
+              </desc>
+              <defs>
+                <marker id="map-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+                  <path d="M0 0 L10 5 L0 10 z" fill="#65777b"></path>
+                </marker>
+              </defs>
+
+              <text class="map-title" x="60" y="34">Clients and UIs</text>
+              <text class="map-title" x="335" y="34">Entry points</text>
+              <text class="map-title" x="610" y="34">Access systems</text>
+              <text class="map-title" x="900" y="34">Resource owners / stores</text>
+
+              <rect class="map-box teal" x="60" y="78" width="190" height="76" rx="8"></rect>
+              <text class="map-node-title" x="78" y="108">Lazarus</text>
+              <text class="map-node-subtitle" x="78" y="130">Care frontend</text>
+
+              <rect class="map-box blue" x="60" y="238" width="190" height="76" rx="8"></rect>
+              <text class="map-node-title" x="78" y="268">Admin 2.0</text>
+              <text class="map-node-subtitle" x="78" y="290">naluri-admin UI</text>
+
+              <rect class="map-box green" x="60" y="398" width="190" height="76" rx="8"></rect>
+              <text class="map-node-title" x="78" y="428">Fury</text>
+              <text class="map-node-subtitle" x="78" y="450">Member app frontend</text>
+
+              <rect class="map-box blue" x="335" y="78" width="190" height="76" rx="8"></rect>
+              <text class="map-node-title" x="353" y="108">Pathfinder</text>
+              <text class="map-node-subtitle" x="353" y="130">Old admin / Care API</text>
+
+              <rect class="map-box violet" x="335" y="238" width="190" height="76" rx="8"></rect>
+              <text class="map-node-title" x="353" y="268">admin-api</text>
+              <text class="map-node-subtitle" x="353" y="290">ACL APIs + proxies</text>
+
+              <rect class="map-box gold" x="335" y="398" width="190" height="76" rx="8"></rect>
+              <text class="map-node-title" x="353" y="428">Cognito</text>
+              <text class="map-node-subtitle" x="353" y="450">custom-auth token hook</text>
+
+              <rect class="map-box gold" x="610" y="78" width="190" height="76" rx="8"></rect>
+              <text class="map-node-title" x="628" y="108">Heimdall</text>
+              <text class="map-node-subtitle" x="628" y="130">Impersonation access</text>
+
+              <rect class="map-box violet" x="610" y="238" width="190" height="76" rx="8"></rect>
+              <text class="map-node-title" x="628" y="268">Admin ACL model</text>
+              <text class="map-node-subtitle" x="628" y="290">Roles, policies, permissions</text>
+
+              <rect class="map-box green" x="610" y="398" width="190" height="76" rx="8"></rect>
+              <text class="map-node-title" x="628" y="428">Entitlement service</text>
+              <text class="map-node-subtitle" x="628" y="450">Plan feature scopes</text>
+
+              <rect class="map-box teal" x="610" y="558" width="190" height="76" rx="8"></rect>
+              <text class="map-node-title" x="628" y="588">Hypertune</text>
+              <text class="map-node-subtitle" x="628" y="610">Feature flags</text>
+
+              <rect class="map-box rose" x="900" y="78" width="190" height="76" rx="8"></rect>
+              <text class="map-node-title" x="918" y="108">Resource services</text>
+              <text class="map-node-subtitle" x="918" y="130">ClearXP, Coach API, etc.</text>
+
+              <rect class="map-box violet" x="900" y="238" width="190" height="76" rx="8"></rect>
+              <text class="map-node-title" x="918" y="268">admin-api DB</text>
+              <text class="map-node-subtitle" x="918" y="290">ACL source of truth</text>
+
+              <rect class="map-box green" x="900" y="398" width="190" height="76" rx="8"></rect>
+              <text class="map-node-title" x="918" y="428">Entitlement DB</text>
+              <text class="map-node-subtitle" x="918" y="450">Plans, subscriptions, features</text>
+
+              <path class="map-line" d="M250 116 L335 116"></path>
+              <rect class="map-label-bg" x="260" y="93" width="66" height="18" rx="4"></rect>
+              <text class="map-label" x="267" y="106">Care APIs</text>
+
+              <path class="map-line heimdall" d="M525 116 L610 116"></path>
+              <rect class="map-label-bg" x="540" y="93" width="54" height="18" rx="4"></rect>
+              <text class="map-label" x="546" y="106">ask access</text>
+
+              <path class="map-line proposed" d="M525 140 C560 180 575 238 610 276"></path>
+              <rect class="map-label-bg" x="536" y="185" width="62" height="18" rx="4"></rect>
+              <text class="map-label" x="543" y="198">ACL check</text>
+
+              <path class="map-line" d="M250 276 L335 276"></path>
+              <rect class="map-label-bg" x="260" y="253" width="62" height="18" rx="4"></rect>
+              <text class="map-label" x="267" y="266">manage</text>
+
+              <path class="map-line" d="M525 276 L610 276"></path>
+              <rect class="map-label-bg" x="536" y="253" width="54" height="18" rx="4"></rect>
+              <text class="map-label" x="543" y="266">ACL APIs</text>
+
+              <path class="map-line data" d="M800 276 L900 276"></path>
+              <rect class="map-label-bg" x="817" y="253" width="66" height="18" rx="4"></rect>
+              <text class="map-label" x="824" y="266">read/write</text>
+
+              <path class="map-line entitlement" d="M525 302 C565 340 570 398 610 436"></path>
+              <rect class="map-label-bg" x="532" y="347" width="72" height="18" rx="4"></rect>
+              <text class="map-label" x="538" y="360">plan proxy</text>
+
+              <path class="map-line data" d="M800 436 L900 436"></path>
+              <rect class="map-label-bg" x="814" y="413" width="72" height="18" rx="4"></rect>
+              <text class="map-label" x="821" y="426">feature data</text>
+
+              <path class="map-line" d="M250 436 L335 436"></path>
+              <rect class="map-label-bg" x="260" y="413" width="50" height="18" rx="4"></rect>
+              <text class="map-label" x="267" y="426">login</text>
+
+              <path class="map-line data" d="M525 436 L610 436"></path>
+              <rect class="map-label-bg" x="533" y="413" width="78" height="18" rx="4"></rect>
+              <text class="map-label" x="540" y="426">feature lookup</text>
+
+              <path class="map-line" d="M335 464 C285 505 285 475 250 452"></path>
+              <rect class="map-label-bg" x="270" y="478" width="82" height="18" rx="4"></rect>
+              <text class="map-label" x="277" y="491">ID token claims</text>
+
+              <path class="map-line" d="M250 460 C355 510 470 595 610 610"></path>
+              <rect class="map-label-bg" x="382" y="535" width="76" height="18" rx="4"></rect>
+              <text class="map-label" x="389" y="548">flag fallback</text>
+
+              <path class="map-line" d="M250 140 C525 206 630 86 900 116"></path>
+              <rect class="map-label-bg" x="705" y="70" width="88" height="18" rx="4"></rect>
+              <text class="map-label" x="712" y="83">direct API calls</text>
+
+              <path class="map-line" d="M155 154 C180 590 450 596 610 596"></path>
+              <rect class="map-label-bg" x="370" y="617" width="82" height="18" rx="4"></rect>
+              <text class="map-label" x="377" y="630">feature flags</text>
+
+            </svg>
+          </div>
+
+          <p class="relationship-note">
+            The key takeaway: admin-api ACL can become the shared internal permission source, but
+            Lazarus should only use returned strings for UI gating. Pathfinder and any other
+            resource owner still need to enforce permission plus resource-specific rules
+            server-side. In the proposed backend flow, services call admin-api ACL; admin-api ACL
+            does not reach out to services. The entitlement/custom-auth bridge is shown as a lookup
+            lane because Fury consumes token feature access. Fury also uses Hypertune feature flags
+            as a fallback/rollout source. The exact owner should be confirmed before copying either
+            pattern for Care ACL.
+          </p>
+
+          <div class="callout" style="margin-top: 16px">
+            <strong>Current repo check:</strong> Lazarus does not currently have a direct
+            admin-api client or <code>VITE_ADMIN_API</code> style endpoint. It calls Pathfinder,
+            ClearXP, Coach Platform API, Aggregator, and other resource-owning APIs directly. Admin-api is
+            shown as the proposed ACL source for Pathfinder/service-owner checks, not as a current
+            Lazarus dependency.
+          </div>
+
+          <div class="callout" style="margin-top: 16px">
+            <strong>Current Lazarus access inputs:</strong> Lazarus gets menu access from
+            Pathfinder <code>/api/care/access</code> and stores strings such as <code>all</code>
+            and <code>care-directory</code>. It also uses Hypertune flags for feature/navigation
+            visibility, such as <code>navigation.enableCareDirectory</code> and
+            <code>navigation.enableChat</code>. The route names are hardcoded in Lazarus, while the
+            backend menu decision is hardcoded in Pathfinder using expert-role checks plus
+            Heimdall for impersonation.
+          </div>
+
+          <div class="callout" style="margin-top: 16px">
+            <strong>Impersonation today:</strong> Pathfinder is the caller/orchestrator, but
+            Heimdall owns the impersonation permission decision. Pathfinder calls Heimdall for
+            <code>app:coach_impersonation_initiate</code> when building Care access, and for
+            <code>app:coach_impersonation_login:&lt;coach_email&gt;</code> when generating the
+            impersonation token. Admin ACL does not currently make that impersonation decision.
+          </div>
+
+          <div class="callout" style="margin-top: 16px">
+            <strong>Integration implication:</strong> Service owners should not need direct
+            Heimdall access for normal permission enforcement. They can call admin-api ACL for
+            resource permissions and validate trusted identity/impersonation token claims when a
+            request is already impersonated. Only the service that initiates impersonation needs the
+            Heimdall decision today. If more services need to initiate or authorize impersonation,
+            we either keep routing that through Pathfinder, expose a single internal impersonation
+            facade, or migrate Heimdall policies into Admin ACL.
+          </div>
+        </section>
+
+        <section id="current">
+          <div class="section-head">
+            <div>
+              <div class="eyebrow">Current state</div>
+              <h2>There is no single Lazarus API gateway today.</h2>
+            </div>
+            <p class="section-summary">
+              Lazarus calls multiple backends directly. That means backend enforcement belongs to
+              the service owner unless we introduce a real BFF/gateway later.
+            </p>
+          </div>
+
+          <div class="diagram" aria-label="Current Lazarus service flow">
+            <div class="flow">
+              <div class="lane">
+                <span class="swatch" style="background: var(--teal)"></span>
+                Current Care and service calls
+              </div>
+              <div class="flow-row">
+                <div class="node teal"><strong>Lazarus</strong><span>Care frontend</span></div>
+                <div class="arrow">-&gt;</div>
+                <div class="node blue"><strong>Pathfinder</strong><span>Most Care APIs</span></div>
+                <div class="arrow">-&gt;</div>
+                <div class="node gold"><strong>Heimdall</strong><span>Impersonation check</span></div>
+                <div class="arrow"></div>
+                <div class="node"><strong>Menu access</strong><span>Returned to Lazarus</span></div>
+              </div>
+              <div class="flow-row">
+                <div class="node teal"><strong>Lazarus</strong><span>Same frontend</span></div>
+                <div class="arrow">-&gt;</div>
+                <div class="node green"><strong>Coach Platform</strong><span>Coach resources</span></div>
+                <div class="arrow"></div>
+                <div class="node violet"><strong>ClearXP</strong><span>Lesson resources</span></div>
+                <div class="arrow"></div>
+                <div class="node rose"><strong>Other services</strong><span>Service-owner APIs</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid three" style="margin-top: 18px">
+            <article class="card">
+              <h3>Lazarus today</h3>
+              <p>
+                Fetches <code>/api/care/access</code> from Pathfinder for menu access, then calls
+                service APIs directly with token-based auth.
+              </p>
+            </article>
+            <article class="card">
+              <h3>Pathfinder today</h3>
+              <p>
+                Owns most Care routes and has Phoenix plugs plus scattered controller/service checks.
+                It also asks Heimdall for impersonation access.
+              </p>
+            </article>
+            <article class="card">
+              <h3>Service owner rule</h3>
+              <p>
+                The backend that owns the resource should enforce action permissions and domain
+                rules such as assignment, ownership, member scope, or provider scope.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <section id="heimdall">
+          <div class="section-head">
+            <div>
+              <div class="eyebrow">Existing access system</div>
+              <h2>Heimdall currently handles Care impersonation access.</h2>
+            </div>
+            <p class="section-summary">
+              Heimdall is not the general Care RBAC system. It is currently part of the
+              impersonation path, especially for Coach Assist / care-directory behavior.
+            </p>
+          </div>
+
+          <div class="diagram" aria-label="Heimdall flow">
+            <div class="flow">
+              <div class="flow-row">
+                <div class="node teal"><strong>Lazarus</strong><span>GET /api/care/access</span></div>
+                <div class="arrow">-&gt;</div>
+                <div class="node blue"><strong>Pathfinder</strong><span>AccessController</span></div>
+                <div class="arrow">-&gt;</div>
+                <div class="node gold"><strong>Heimdall</strong><span>app:coach_impersonation_initiate</span></div>
+                <div class="arrow">-&gt;</div>
+                <div class="node"><strong>Menu strings</strong><span>all, care-directory</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="callout" style="margin-top: 18px">
+            <strong>Finding:</strong> Keep Heimdall for impersonation during transition. Do not
+            force all Care RBAC through Heimdall unless we explicitly decide to migrate Heimdall
+            into the new admin access model.
+          </div>
+        </section>
+
+        <section id="admin-acl">
+          <div class="section-head">
+            <div>
+              <div class="eyebrow">Existing access system</div>
+              <h2>Admin ACL is the internal permission policy system.</h2>
+            </div>
+            <p class="section-summary">
+              This is the system we extended for Naluri Care RBAC: users have roles, roles map to
+              policies, policies map to permissions.
+            </p>
+          </div>
+
+          <table class="matrix">
+            <thead>
+              <tr>
+                <th>Layer</th>
+                <th>Meaning</th>
+                <th>Example</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>User</strong></td>
+                <td>Internal staff/admin/care-provider identity in admin-api</td>
+                <td><code>ivy@naluri.life</code></td>
+              </tr>
+              <tr>
+                <td><strong>Role</strong></td>
+                <td>Assignable grouping. One user can have multiple overlapping roles.</td>
+                <td><code>Care Provider - Coach</code>, <code>Dietitian</code></td>
+              </tr>
+              <tr>
+                <td><strong>Policy</strong></td>
+                <td>Reusable permission bucket attached to roles.</td>
+                <td><code>Naluri Care Dietitian Access</code></td>
+              </tr>
+              <tr>
+                <td><strong>Permission</strong></td>
+                <td>String key checked by frontend or backend code.</td>
+                <td><code>naluri.care-platform.health.food-journal.update</code></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="callout" style="margin-top: 18px">
+            <strong>Important:</strong> Admin UI can use permission strings for hiding buttons and
+            routes. Backend services must still enforce permissions server-side.
+          </div>
+        </section>
+
+        <section id="entitlement">
+          <div class="section-head">
+            <div>
+              <div class="eyebrow">Existing access system</div>
+              <h2>Entitlement service manages end-user feature access.</h2>
+            </div>
+            <p class="section-summary">
+              Feature scopes live in entitlement-service and are eventually consumed by Fury through
+              <code>idToken.platform_app.access[]</code>.
+            </p>
+          </div>
+
+          <div class="diagram" aria-label="Entitlement flow">
+            <div class="flow">
+              <div class="flow-row">
+                <div class="node green"><strong>naluri-admin</strong><span>Plan feature setup</span></div>
+                <div class="arrow">-&gt;</div>
+                <div class="node blue"><strong>admin-api</strong><span>Proxy /features /plans</span></div>
+                <div class="arrow">-&gt;</div>
+                <div class="node green"><strong>Entitlement</strong><span>plans, features, subscriptions</span></div>
+                <div class="arrow"></div>
+                <div class="node"><strong>Feature scopes</strong><span>chat.enabled, journal.food</span></div>
+              </div>
+              <div class="flow-row">
+                <div class="node teal"><strong>Fury login</strong><span>SSO / Cognito flow</span></div>
+                <div class="arrow">-&gt;</div>
+                <div class="node gold"><strong>Custom auth</strong><span>Token enrichment</span></div>
+                <div class="arrow">-&gt;</div>
+                <div class="node green"><strong>Entitlement</strong><span>Feature access by email</span></div>
+                <div class="arrow">-&gt;</div>
+                <div class="node"><strong>ID token</strong><span>platform_app.access[]</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid two" style="margin-top: 18px">
+            <article class="card">
+              <h3>Stored shape</h3>
+              <pre>features.scope
+features.platform
+plans
+plan_features
+subscriptions</pre>
+            </article>
+            <article class="card">
+              <h3>Fury consumed shape</h3>
+              <pre>platform_app: {
+  access: [
+    "chat.enabled",
+    "chat.dietitian",
+    "journal.food"
+  ]
+}</pre>
+            </article>
+          </div>
+        </section>
+
+        <section id="code-changes">
+          <div class="section-head">
+            <div>
+              <div class="eyebrow">What we changed</div>
+              <h2>Admin ACL now has Naluri Care role assignment and permission validation support.</h2>
+            </div>
+            <p class="section-summary">
+              The implementation is in admin-api and is ready to be consumed by Pathfinder or other
+              service owners.
+            </p>
+          </div>
+
+          <div class="status-list">
+            <div class="status-item">
+              <span class="badge done">Done</span>
+              <div>
+                <strong>Seeded Care roles, policies, permissions, and mappings</strong>
+                <p>
+                  Added a Liquibase changelog that seeds the Naluri Care permission matrix into the
+                  existing admin ACL tables.
+                </p>
+              </div>
+            </div>
+            <div class="status-item">
+              <span class="badge done">Done</span>
+              <div>
+                <strong>Added role assignment endpoint</strong>
+                <p>
+                  <code>PUT /acl/user/:id/roles</code> assigns multiple roles to one user and
+                  returns effective access.
+                </p>
+              </div>
+            </div>
+            <div class="status-item">
+              <span class="badge done">Done</span>
+              <div>
+                <strong>Added effective access endpoint</strong>
+                <p>
+                  <code>GET /acl/user/:id/access</code> returns user roles plus de-duplicated
+                  permission strings.
+                </p>
+              </div>
+            </div>
+            <div class="status-item">
+              <span class="badge done">Done</span>
+              <div>
+                <strong>Added permission check endpoint</strong>
+                <p>
+                  <code>POST /acl/user/:id/permission/check</code> returns whether the user has a
+                  requested permission.
+                </p>
+              </div>
+            </div>
+            <div class="status-item">
+              <span class="badge done">Done</span>
+              <div>
+                <strong>Added wildcard-aware matching</strong>
+                <p>
+                  Exact permissions and grants like <code>naluri.care-platform.access.login.*</code>
+                  are checked consistently.
+                </p>
+              </div>
+            </div>
+            <div class="status-item">
+              <span class="badge pending">Pending</span>
+              <div>
+                <strong>Pathfinder and service-owner integration</strong>
+                <p>
+                  No Care backend currently consumes the new admin-api ACL endpoints yet.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="proposed">
+          <div class="section-head">
+            <div>
+              <div class="eyebrow">Proposed wiring</div>
+              <h2>Use Pathfinder for Care UI access, and service owners for backend enforcement.</h2>
+            </div>
+            <p class="section-summary">
+              Lazarus can store strings for UI decisions, but those strings should not be treated as
+              proof of access by backends.
+            </p>
+          </div>
+
+          <div class="diagram" aria-label="Proposed wiring">
+            <div class="flow">
+              <div class="lane">
+                <span class="swatch" style="background: var(--blue)"></span>
+                UI access profile
+              </div>
+              <div class="flow-row">
+                <div class="node teal"><strong>Lazarus</strong><span>Load Care app</span></div>
+                <div class="arrow">-&gt;</div>
+                <div class="node blue"><strong>Pathfinder</strong><span>/api/care/access</span></div>
+                <div class="arrow">-&gt;</div>
+                <div class="node violet"><strong>admin-api ACL</strong><span>Get effective permissions</span></div>
+                <div class="arrow">-&gt;</div>
+                <div class="node"><strong>Lazarus store</strong><span>menu + permissions[]</span></div>
+              </div>
+              <div class="lane">
+                <span class="swatch" style="background: var(--green)"></span>
+                Backend enforcement
+              </div>
+              <div class="flow-row">
+                <div class="node teal"><strong>Lazarus</strong><span>Request action</span></div>
+                <div class="arrow">-&gt;</div>
+                <div class="node green"><strong>Service owner</strong><span>Pathfinder, ClearXP, etc.</span></div>
+                <div class="arrow">-&gt;</div>
+                <div class="node violet"><strong>admin-api ACL</strong><span>Check permission</span></div>
+                <div class="arrow">-&gt;</div>
+                <div class="node"><strong>Domain checks</strong><span>assignment, ownership, scope</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid two" style="margin-top: 18px">
+            <article class="card blue">
+              <h3>Pathfinder returns strings for UI gating</h3>
+              <pre>{
+  "menu": ["all", "care-directory"],
+  "permissions": [
+    "naluri.care-platform.health.food-journal.read",
+    "naluri.care-platform.case-notes.create"
+  ]
+}</pre>
+            </article>
+
+            <article class="card green">
+              <h3>Service owner checks admin-api</h3>
+              <pre>POST /acl/user/:id/permission/check
+{
+  "permission": "naluri.care-platform.health.food-journal.update"
+}
+
+Response:
+{ "allowed": true }</pre>
+            </article>
+          </div>
+
+          <div class="timeline" style="margin-top: 22px">
+            <div class="step">
+              <div class="step-number">1</div>
+              <div class="step-body">
+                <h3>Add an admin-api ACL client inside Pathfinder</h3>
+                <p>
+                  Pathfinder maps Cognito/user identity to admin-api user, requests effective
+                  permissions, and can cache them briefly.
+                </p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-number">2</div>
+              <div class="step-body">
+                <h3>Expand <code>/api/care/access</code></h3>
+                <p>
+                  Keep existing menu behavior, but also return Care permission strings for Lazarus
+                  UI gating.
+                </p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-number">3</div>
+              <div class="step-body">
+                <h3>Add permission checks in service-owner code paths</h3>
+                <p>
+                  Pathfinder checks Care actions it owns. Other service owners check actions they
+                  own. Each service still applies resource-specific rules.
+                </p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-number">4</div>
+              <div class="step-body">
+                <h3>Keep Heimdall for impersonation until migrated</h3>
+                <p>
+                  Impersonation can stay in Heimdall while general Care RBAC moves into admin ACL.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="sequences">
+          <div class="section-head">
+            <div>
+              <div class="eyebrow">Detailed sequence diagrams</div>
+              <h2>Where the checks land in the runtime flow.</h2>
+            </div>
+            <p class="section-summary">
+              These are intentionally more operational than the boxes above: who calls whom, what
+              gets returned, and where backend enforcement must happen.
+            </p>
+          </div>
+
+          <div class="sequence-wrap">
+            <article class="sequence-card">
+              <h3>1. Current Care access load</h3>
+              <p>
+                This is the access shape Lazarus already uses today: Pathfinder returns menu access,
+                with Heimdall only involved for impersonation-related capability.
+              </p>
+              <div class="sequence" style="--cols: 5">
+                <div class="sequence-participants">
+                  <div class="participant"><strong>Lazarus</strong><span>Care frontend</span></div>
+                  <div class="participant"><strong>Pathfinder</strong><span>Care access endpoint</span></div>
+                  <div class="participant"><strong>Pathfinder role logic</strong><span>Expert role check</span></div>
+                  <div class="participant"><strong>Heimdall</strong><span>Impersonation access</span></div>
+                  <div class="participant"><strong>Lazarus store</strong><span>Menu access cache</span></div>
+                </div>
+                <div class="sequence-steps">
+                  <div class="seq-message teal" style="--start: 1; --span: 2">
+                    <span class="seq-number">1</span>
+                    <div>
+                      <strong>Lazarus asks Pathfinder for Care access</strong>
+                      <p>Triggered during login/route bootstrapping.</p>
+                      <span class="path">GET /api/care/access</span>
+                    </div>
+                  </div>
+                  <div class="seq-message blue" style="--start: 2; --span: 2">
+                    <span class="seq-number">2</span>
+                    <div>
+                      <strong>Pathfinder validates token and resolves user</strong>
+                      <p>Current controller manually reads the auth header for this endpoint.</p>
+                    </div>
+                  </div>
+                  <div class="seq-message blue" style="--start: 2; --span: 2">
+                    <span class="seq-number">3</span>
+                    <div>
+                      <strong>Pathfinder checks local expert access</strong>
+                      <p>Existing logic decides whether the user gets broad Care menu access.</p>
+                    </div>
+                  </div>
+                  <div class="seq-message gold" style="--start: 2; --span: 3">
+                    <span class="seq-number">4</span>
+                    <div>
+                      <strong>Pathfinder asks Heimdall for impersonation permission</strong>
+                      <p>Used for care-directory / Coach Assist impersonation behavior.</p>
+                      <span class="path">/api/care/access/app:coach_impersonation_initiate</span>
+                    </div>
+                  </div>
+                  <div class="seq-message gold return" style="--start: 2; --span: 3">
+                    <span class="seq-number">5</span>
+                    <div>
+                      <strong>Heimdall returns allowed or denied</strong>
+                      <p>Pathfinder folds the result into the menu response.</p>
+                    </div>
+                  </div>
+                  <div class="seq-message teal return" style="--start: 1; --span: 2">
+                    <span class="seq-number">6</span>
+                    <div>
+                      <strong>Pathfinder returns menu strings</strong>
+                      <p>Examples: <code>all</code>, <code>care-directory</code>.</p>
+                    </div>
+                  </div>
+                  <div class="seq-message" style="--start: 1; --span: 5">
+                    <span class="seq-number">7</span>
+                    <div>
+                      <strong>Lazarus stores the menu list</strong>
+                      <p>This gates frontend routes/navigation only. It is not backend enforcement.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="sequence-card">
+              <h3>2. Proposed Care access hydration</h3>
+              <p>
+                Pathfinder keeps being Lazarus' Care access entry point, but now it also hydrates
+                effective Care permissions from admin-api ACL.
+              </p>
+              <div class="sequence" style="--cols: 5">
+                <div class="sequence-participants">
+                  <div class="participant"><strong>Lazarus</strong><span>Care frontend</span></div>
+                  <div class="participant"><strong>Pathfinder</strong><span>/api/care/access</span></div>
+                  <div class="participant"><strong>admin-api ACL</strong><span>Effective access</span></div>
+                  <div class="participant"><strong>Heimdall</strong><span>Impersonation</span></div>
+                  <div class="participant"><strong>Lazarus store</strong><span>UI access profile</span></div>
+                </div>
+                <div class="sequence-steps">
+                  <div class="seq-message teal" style="--start: 1; --span: 2">
+                    <span class="seq-number">1</span>
+                    <div>
+                      <strong>Lazarus requests Care access profile</strong>
+                      <p>Same frontend call path as today, so the migration is less disruptive.</p>
+                      <span class="path">GET /api/care/access</span>
+                    </div>
+                  </div>
+                  <div class="seq-message blue" style="--start: 2; --span: 1">
+                    <span class="seq-number">2</span>
+                    <div>
+                      <strong>Pathfinder resolves identity</strong>
+                      <p>Use Cognito subject/email to map to the admin-api user record.</p>
+                    </div>
+                  </div>
+                  <div class="seq-message violet" style="--start: 2; --span: 2">
+                    <span class="seq-number">3</span>
+                    <div>
+                      <strong>Pathfinder loads effective ACL access</strong>
+                      <p>Returns roles plus de-duplicated permission strings.</p>
+                      <span class="path">GET /acl/user/:id/access</span>
+                    </div>
+                  </div>
+                  <div class="seq-message gold" style="--start: 2; --span: 3">
+                    <span class="seq-number">4</span>
+                    <div>
+                      <strong>Pathfinder still checks Heimdall where needed</strong>
+                      <p>Impersonation remains separate until the team chooses to migrate it.</p>
+                    </div>
+                  </div>
+                  <div class="seq-message blue" style="--start: 2; --span: 1">
+                    <span class="seq-number">5</span>
+                    <div>
+                      <strong>Pathfinder builds one Care access response</strong>
+                      <p>Merge menu access, care-directory access, and ACL permissions.</p>
+                    </div>
+                  </div>
+                  <div class="seq-message teal return" style="--start: 1; --span: 2">
+                    <span class="seq-number">6</span>
+                    <div>
+                      <strong>Return menu plus permissions</strong>
+                      <p>Frontend gets strings for route/button visibility.</p>
+                    </div>
+                  </div>
+                  <div class="seq-message" style="--start: 1; --span: 5">
+                    <span class="seq-number">7</span>
+                    <div>
+                      <strong>Lazarus stores UI access strings</strong>
+                      <p>These strings improve UX, but services must still verify access server-side.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="sequence-card">
+              <h3>3. Proposed backend enforcement by service owner</h3>
+              <p>
+                This is the important enforcement flow. The browser does not prove access by sending
+                permission strings; each service owner verifies with admin-api or a trusted cache.
+              </p>
+              <div class="sequence" style="--cols: 5">
+                <div class="sequence-participants">
+                  <div class="participant"><strong>Lazarus</strong><span>User action</span></div>
+                  <div class="participant"><strong>Service owner</strong><span>Pathfinder / Health / etc.</span></div>
+                  <div class="participant"><strong>admin-api ACL</strong><span>Permission check</span></div>
+                  <div class="participant"><strong>ACL DB</strong><span>roles, policies, permissions</span></div>
+                  <div class="participant"><strong>Domain model</strong><span>Assignment / ownership</span></div>
+                </div>
+                <div class="sequence-steps">
+                  <div class="seq-message teal" style="--start: 1; --span: 2">
+                    <span class="seq-number">1</span>
+                    <div>
+                      <strong>Lazarus calls the resource-owning backend</strong>
+                      <p>Example: update a food journal entry or create a case note.</p>
+                    </div>
+                  </div>
+                  <div class="seq-message green" style="--start: 2; --span: 1">
+                    <span class="seq-number">2</span>
+                    <div>
+                      <strong>Service validates token and resolves user</strong>
+                      <p>The service derives identity from trusted auth, not from browser permission strings.</p>
+                    </div>
+                  </div>
+                  <div class="seq-message violet" style="--start: 2; --span: 2">
+                    <span class="seq-number">3</span>
+                    <div>
+                      <strong>Service checks requested permission</strong>
+                      <p>Can call admin-api directly or use a short-lived trusted cache.</p>
+                      <span class="path">POST /acl/user/:id/permission/check</span>
+                    </div>
+                  </div>
+                  <div class="seq-message violet" style="--start: 3; --span: 2">
+                    <span class="seq-number">4</span>
+                    <div>
+                      <strong>admin-api resolves effective permissions</strong>
+                      <p>Load user roles, policies, permissions, then apply wildcard-aware matching.</p>
+                    </div>
+                  </div>
+                  <div class="seq-message violet return" style="--start: 2; --span: 2">
+                    <span class="seq-number">5</span>
+                    <div>
+                      <strong>admin-api returns allowed or denied</strong>
+                      <p>Denied becomes a backend <code>403</code>.</p>
+                    </div>
+                  </div>
+                  <div class="seq-message green" style="--start: 2; --span: 4">
+                    <span class="seq-number">6</span>
+                    <div>
+                      <strong>Service applies domain-specific checks</strong>
+                      <p>Example: assigned member, provider scope, consultation calendar ownership.</p>
+                    </div>
+                  </div>
+                  <div class="seq-message teal return" style="--start: 1; --span: 2">
+                    <span class="seq-number">7</span>
+                    <div>
+                      <strong>Service returns success or forbidden</strong>
+                      <p>Permission plus domain scope both need to pass.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="sequence-card">
+              <h3>4. Experimental entitlement-style shape for Care ACL</h3>
+              <p>
+                This is not required for phase 1, but it shows how we could mimic entitlement's
+                pattern if we later want token-friendly Care permissions.
+              </p>
+              <div class="sequence" style="--cols: 5">
+                <div class="sequence-participants">
+                  <div class="participant"><strong>Admin UI</strong><span>Role management</span></div>
+                  <div class="participant"><strong>admin-api ACL</strong><span>Source of truth</span></div>
+                  <div class="participant"><strong>Auth/token layer</strong><span>Custom auth style</span></div>
+                  <div class="participant"><strong>Lazarus</strong><span>UI gating</span></div>
+                  <div class="participant"><strong>Service owners</strong><span>Backend checks</span></div>
+                </div>
+                <div class="sequence-steps">
+                  <div class="seq-message blue" style="--start: 1; --span: 2">
+                    <span class="seq-number">1</span>
+                    <div>
+                      <strong>Admins manage Care roles and policies</strong>
+                      <p>Admin-api DB remains the source of truth for internal access.</p>
+                    </div>
+                  </div>
+                  <div class="seq-message violet" style="--start: 2; --span: 2">
+                    <span class="seq-number">2</span>
+                    <div>
+                      <strong>Token/access layer can request effective permissions</strong>
+                      <p>Similar to entitlement resolving feature scopes before Fury consumes them.</p>
+                    </div>
+                  </div>
+                  <div class="seq-message teal" style="--start: 3; --span: 2">
+                    <span class="seq-number">3</span>
+                    <div>
+                      <strong>Frontend receives a token or access profile</strong>
+                      <p>Potential future shape: <code>care_platform.access[]</code>.</p>
+                    </div>
+                  </div>
+                  <div class="seq-message green" style="--start: 2; --span: 4">
+                    <span class="seq-number">4</span>
+                    <div>
+                      <strong>Backends still verify permission server-side</strong>
+                      <p>The token/profile helps UI and latency, but backend enforcement remains owned by services.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="experiment">
+          <div class="section-head">
+            <div>
+              <div class="eyebrow">Experimental / food for thought</div>
+              <h2>If there is no Lazarus API, mimic the entitlement access pattern.</h2>
+            </div>
+            <p class="section-summary">
+              Entitlement has a nice pattern: central managed scopes, a simple access endpoint, and
+              token or frontend consumption. Care ACL could borrow the shape without weakening
+              backend enforcement.
+            </p>
+          </div>
+
+          <div class="grid three">
+            <article class="card green">
+              <h3>What entitlement does well</h3>
+              <ul>
+                <li>Central feature scopes</li>
+                <li>Admin-managed plans</li>
+                <li>Simple access output for apps</li>
+                <li>Token-friendly shape</li>
+              </ul>
+            </article>
+            <article class="card blue">
+              <h3>Care ACL equivalent</h3>
+              <ul>
+                <li>Central permission strings</li>
+                <li>Admin-managed roles and policies</li>
+                <li>Care access endpoint for UI</li>
+                <li>Backend permission-check endpoint</li>
+              </ul>
+            </article>
+            <article class="card gold">
+              <h3>Guardrail</h3>
+              <ul>
+                <li>Frontend strings are convenience</li>
+                <li>Backend calls admin-api or trusted cache</li>
+                <li>Service owner keeps domain checks</li>
+                <li>Token staleness needs a strategy</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="comparison" style="margin-top: 18px">
+            <article class="card">
+              <h3>Possible future token shape</h3>
+              <pre>care_platform: {
+  access: [
+    "naluri.care-platform.health.food-journal.read",
+    "naluri.care-platform.case-notes.create"
+  ]
+}</pre>
+            </article>
+            <article class="card">
+              <h3>Backend still verifies</h3>
+              <pre>Request arrives
+  -> service validates token identity
+  -> service checks admin-api ACL or trusted cache
+  -> service checks resource assignment/scope
+  -> service allows or denies</pre>
+            </article>
+          </div>
+        </section>
+
+        <section id="questions">
+          <div class="section-head">
+            <div>
+              <div class="eyebrow">Discussion points</div>
+              <h2>Open questions for grooming.</h2>
+            </div>
+            <p class="section-summary">
+              These decisions determine the shape of the Pathfinder integration and the service
+              owner contract.
+            </p>
+          </div>
+
+          <div class="grid two">
+            <article class="card rose">
+              <h3>Identity mapping</h3>
+              <p>
+                Should admin-api permission checks accept admin-api user ID only, or should we add
+                lookup by Cognito ID/email for service-to-service use?
+              </p>
+            </article>
+            <article class="card gold">
+              <h3>Caching and invalidation</h3>
+              <p>
+                Permission checks may be frequent. We need a cache TTL and a way to clear stale
+                access after role changes.
+              </p>
+            </article>
+            <article class="card blue">
+              <h3>Heimdall migration</h3>
+              <p>
+                Should impersonation remain in Heimdall long-term, or become another admin ACL
+                permission managed in Admin 2.0?
+              </p>
+            </article>
+            <article class="card green">
+              <h3>Service owner contract</h3>
+              <p>
+                Which services need to integrate in phase 2: Pathfinder first, then ClearXP,
+                Coach Platform API, or all at once?
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <section>
+          <div class="section-head">
+            <div>
+              <div class="eyebrow">Suggested grooming outcome</div>
+              <h2>Agree on the first integration slice.</h2>
+            </div>
+            <p class="section-summary">
+              Keep the first slice small enough to prove the contract while still exercising the
+              important pieces.
+            </p>
+          </div>
+
+          <div class="callout">
+            <strong>Recommendation:</strong> Start with one Pathfinder-owned Care action, such as
+            food journal update/comment behavior. Wire Pathfinder to admin-api ACL, return
+            permissions to Lazarus for UI gating, and enforce the same permission server-side before
+            applying member/provider assignment checks.
+          </div>
+        </section>
+
+        <footer class="footer">
+          <p>
+            Grooming artifact generated from repository findings: Lazarus, Pathfinder, Heimdall,
+            admin-api, naluri-admin, custom-auth, Fury, and entitlement-service.
+          </p>
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>
